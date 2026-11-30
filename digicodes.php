@@ -52,7 +52,7 @@
 			
 				if (isset($_GET['action'])&& $_GET['action']=="modifierDigicode"){
 					regénerationDigit();
-				// header("Location: gestion.php");
+				// header("Location: digicodes.php");
 			}
 				
 					
@@ -103,7 +103,7 @@
 										?> 
 
 										<td>
-										<form action="gestion.php?action=modifierDigicode"  method="post"> 
+										<form action="digicodes.php?action=modifierDigicode"  method="post"> 
 											<input type="submit" value="regeneration">
 										</form>
 										</td>

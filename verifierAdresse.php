@@ -31,9 +31,9 @@
 	$resultat=$req_pre->fetch(PDO::FETCH_OBJ);
 	
 	if($resultat->email == "")	{
-		/* utilisateur non reconnu et redirection vers la page forgetMdp.php */
+		/* utilisateur non reconnu et redirection vers la page motDePasseOublie.php */
 		$_SESSION['verifAdr']=false;		
-		redirect("forgetMdp.php",0);
+		redirect("motDePasseOublie.php",0);
 	}
 	else 
 	{
@@ -41,7 +41,7 @@
 		$_SESSION['nom']=$resultat->name;
 		$_SESSION['level']=$resultat->level;
 		$_SESSION['verifAdr']=true;
-		redirect("mailMdp.php",0);
+		redirect("reinitialiserMotDePasse.php",0);
 	}
 	
 	?>
