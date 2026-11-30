@@ -51,7 +51,7 @@ include_once('include/envoieDemail.php')
         <?php
         	if($_SESSION['level'] == "admin"){
                 ?>
-                <form action="mail.php?action=envoieDeMail" method="post">
+                <form action="envoiMail.php?action=envoieDeMail" method="post">
                 <table>
                     <tr>
                         <td>Destinataire</td>

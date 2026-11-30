@@ -93,8 +93,8 @@
 							}
 						}
 					
-						/* appel de la page suivante gestion.php*/
-						header("Location:gestion.php");	
+						/* appel de la page suivante digicodes.php*/
+						header("Location:digicodes.php");	
 					}
 					else
 					{
@@ -149,8 +149,8 @@
 				</div>
 				
 				<div id="utile">
-					<!-- appel de la page forgetMdp.php lors du clic sur le bouton -->
-					<a href="forgetMdp.php" ><u>Mot de passe oublié</u></a> | 
+					<!-- appel de la page motDePasseOublie.php lors du clic sur le bouton -->
+					<a href="motDePasseOublie.php" ><u>Mot de passe oublié</u></a> | 
 				</div>
 			</div>
 		<?php

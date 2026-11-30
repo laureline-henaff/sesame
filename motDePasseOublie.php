@@ -35,7 +35,7 @@
 		<p>Entrez dans le champ ci-dessous votre adresse e-mail afin de recevoir un nouveau mot de passe</p>
 	
 		<div id="formForgetMdp">
-			<form action="getAdr.php" name="forgetMdp" method="post" >
+			<form action="verifierAdresse.php" name="forgetMdp" method="post" >
 				<table>
 					<tr>
 						<td>Adresse mail : </td>

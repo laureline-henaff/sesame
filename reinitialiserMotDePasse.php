@@ -58,7 +58,7 @@ if ($verif == false)
 					<p>Vous allez &ecirc;tre redirig&eacute; dans 3 secondes</p>
 			</div>
 			</div>";
-	header("Location: <ital>forgetMdp.php</ital>");
+	header("Location: <ital>motDePasseOublie.php</ital>");
 }
 else 
 {
