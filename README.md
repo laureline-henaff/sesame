@@ -56,6 +56,14 @@ Les pages font également appel à des fichiers **absents de ce dépôt**, à fo
 
 ## Suivi des versions
 
+<!-- readme-sync:start -->
+
+| Tool | Version |
+| --- | --- |
+| PHP (CI) | `8.6.0` |
+
+<!-- readme-sync:end -->
+
 Dependabot vérifie chaque semaine l’image PHP utilisée par la CI et les versions des actions GitHub. Les mises à jour proposées passent par le workflow **Vérification PHP**, qui contrôle la syntaxe de tous les fichiers PHP suivis par Git avec la version proposée.
 
 La version de PHP en production, MySQL/MRBS et les fichiers externes restent gérés sur le serveur. La vérification syntaxique ne couvre pas les dépréciations à l’exécution ni les parcours qui dépendent de ces services.
