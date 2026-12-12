@@ -53,3 +53,9 @@ Les pages font également appel à des fichiers **absents de ce dépôt**, à fo
 2. Ajouter les fichiers `include/`, `menu.php` et `images/` listés ci-dessus.
 3. Renseigner les paramètres de connexion à la base dans `include/_inc_parametres.php`.
 4. Ouvrir `index.php` dans un navigateur et se connecter avec un compte MRBS.
+
+## Suivi des versions
+
+Dependabot vérifie chaque semaine l’image PHP utilisée par la CI et les versions des actions GitHub. Les mises à jour proposées passent par le workflow **Vérification PHP**, qui contrôle la syntaxe de tous les fichiers PHP suivis par Git avec la version proposée.
+
+La version de PHP en production, MySQL/MRBS et les fichiers externes restent gérés sur le serveur. La vérification syntaxique ne couvre pas les dépréciations à l’exécution ni les parcours qui dépendent de ces services.

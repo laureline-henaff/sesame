@@ -1,0 +1,33 @@
+name: Vérification PHP
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Syntaxe PHP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prépare PHP
+        run: docker build --pull --tag sesame-php-lint .github/php-lint
+
+      - name: Vérifie les fichiers PHP suivis par Git
+        shell: bash
+        run: |
+          git ls-files -z -- '*.php' |
+            docker run --rm -i \
+              --mount "type=bind,source=$PWD,target=/app,readonly" \
+              --workdir /app sesame-php-lint \
+              xargs -0 -r -n 1 php -l
