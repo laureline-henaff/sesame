@@ -1,6 +1,15 @@
-﻿<?php 
+<?php
 	// cette instruction doit toujours être la première ligne du code pour fonctionner!!!!!!!!!!!!!
 	session_start();
+
+	if (empty($_SESSION['nom']) || !in_array($_SESSION['level'] ?? '', ['user', 'admin'], true)) {
+		header('Location: index.php');
+		exit;
+	}
+	if (!is_file(__DIR__.'/include/fonction_digicode.php') || !is_file(__DIR__.'/include/fonctionVerifCode.php')) {
+		header('Location: reservations.php');
+		exit;
+	}
 	// inclusion des paramètres et de la bibliothéque de fonctions ("include_once" peut être remplacé par "require_once")
 	include_once ('include/_inc_parametres.php');
     
@@ -50,7 +59,8 @@
 	
 				
 			
-				if (isset($_GET['action'])&& $_GET['action']=="modifierDigicode"){
+				if ($_SESSION['level'] === 'admin' && $_SERVER['REQUEST_METHOD'] === 'POST'
+					&& ($_GET['action'] ?? '') === 'modifierDigicode') {
 					regénerationDigit();
 				// header("Location: digicodes.php");
 			}
