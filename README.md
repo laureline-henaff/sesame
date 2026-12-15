@@ -86,6 +86,8 @@ Le compte SQL de sesame a besoin d’un accès en lecture aux deux tables. Une r
 
 <!-- readme-sync:end -->
 
-Dependabot vérifie chaque semaine l’image PHP utilisée par la CI et les versions des actions GitHub. Les mises à jour proposées passent par le workflow **Vérification PHP**, qui contrôle la syntaxe de tous les fichiers PHP suivis par Git avec la version proposée.
+Le workflow **CI PHP et mises à jour des dépendances** exécute la vérification **Syntaxe PHP** sur chaque pull request et chaque push sur `main`. Il vérifie la syntaxe des fichiers PHP suivis par Git avec l’image PHP proposée.
+
+Renovate vérifie chaque semaine l’image Docker de la CI et les versions des actions GitHub. Les pull requests qui modifient sa configuration déclenchent une simulation. Un lancement manuel propose également la simulation par défaut.
 
 La version de PHP en production, MySQL/MRBS et les fichiers externes restent gérés sur le serveur. La vérification syntaxique ne couvre pas les dépréciations à l’exécution ni les parcours qui dépendent de ces services.
