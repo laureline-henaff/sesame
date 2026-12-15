@@ -254,3 +254,61 @@ body
 
 
 
+
+/* Agenda des salles */
+.reservations {
+    max-width: 56rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-size: 1rem;
+    color: #242424;
+}
+.reservations-nav,
+.reservations-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .75rem;
+}
+.reservations-nav {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: .75rem;
+}
+.reservations-nav a {
+    color: #174b70;
+}
+.reservations-nav [aria-current="page"] {
+    font-weight: bold;
+    text-decoration-thickness: .14em;
+}
+.reservations-filtres {
+    margin-bottom: 1.5rem;
+}
+.reservations-filtres input,
+.reservations-filtres select,
+.reservations-filtres button {
+    max-width: 100%;
+    padding: .35rem;
+    font: inherit;
+}
+.reservations-table {
+    overflow-x: auto;
+}
+.reservations-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.reservations-table caption {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: .5rem;
+}
+.reservations-table th,
+.reservations-table td {
+    padding: .65rem;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+.reservations-table thead {
+    background: #eee;
+}

@@ -10,7 +10,8 @@
 | --- | --- |
 | Tous | Connexion par nom d'utilisateur et mot de passe (`index.php`) |
 | Tous | Mot de passe oublié : un nouveau mot de passe est généré et envoyé par e-mail (`motDePasseOublie.php` → `verifierAdresse.php` → `reinitialiserMotDePasse.php`) |
-| Utilisateur | Consultation de ses réservations : salle, dates de début et de fin, digicode associé (`digicodes.php`) |
+| Utilisateur et administrateur | Vos réservations et agenda des salles, filtrables par date et par salle (`reservations.php`) |
+| Utilisateur et administrateur | Digicode de chaque salle associée dans « Vos réservations » (`reservations.php`) |
 | Administrateur | Liste de toutes les salles avec leur digicode, et régénération des codes en un clic (`digicodes.php`) |
 | Administrateur | Envoi d'un e-mail à un ou plusieurs destinataires séparés par `;` (`envoiMail.php`) |
 
@@ -21,6 +22,10 @@ Les droits dépendent du champ `level` de la table `mrbs_users` : `2` = administ
 ```
 .
 ├── index.php                    # Page de connexion / déconnexion
+├── reservations.php             # Vos réservations et agenda des salles
+├── menu.php                     # Navigation des pages historiques
+├── include/                     # Connexion PDO et lecture de l’agenda MRBS
+├── sql/                         # Table d’association entre salles et digicodes
 ├── digicodes.php                # Tableau de bord des digicodes (admin et utilisateur)
 ├── envoiMail.php                # Envoi d'e-mails (admin)
 ├── motDePasseOublie.php         # Formulaire « mot de passe oublié »
@@ -32,14 +37,12 @@ Les droits dépendent du champ `level` de la table `mrbs_users` : `2` = administ
     └── style.css                # Feuille de style
 ```
 
-Les pages font également appel à des fichiers **absents de ce dépôt**, à fournir pour faire fonctionner l'application :
+Les fonctions historiques de digicode et de messagerie utilisent des fichiers **absents de ce dépôt** :
 
-- `include/_inc_parametres.php` et `include/_inc_connexion.php` : paramètres et connexion PDO à la base MySQL (variable `$cnx`)
 - `include/fonction_digicode.php` : `getAllDigicode()`, `getUserDigicode()`, `regénerationDigit()`
 - `include/fonctionVerifCode.php` : `getCode()` (génération de mot de passe)
 - `include/redirect.php`, `include/Outils.class.php`, `include/envoieDemail.php` : redirection et envoi d'e-mails
-- `menu.php` : menu de navigation (ses liens doivent pointer vers `digicodes.php` et `envoiMail.php`)
-- `images/logo.jpg` : logo M2L
+- `images/logo.jpg` : logo facultatif pour la page de connexion
 
 ## Prérequis
 
@@ -50,9 +53,28 @@ Les pages font également appel à des fichiers **absents de ce dépôt**, à fo
 ## Installation
 
 1. Cloner le dépôt dans le répertoire servi par le serveur web.
-2. Ajouter les fichiers `include/`, `menu.php` et `images/` listés ci-dessus.
-3. Renseigner les paramètres de connexion à la base dans `include/_inc_parametres.php`.
-4. Ouvrir `index.php` dans un navigateur et se connecter avec un compte MRBS.
+2. Configurer les variables d’environnement `SESAME_DB_HOST`, `SESAME_DB_PORT`, `SESAME_DB_NAME`, `SESAME_DB_USER` et `SESAME_DB_PASSWORD`. Les valeurs par défaut de l’hôte, du port et de la base sont respectivement `127.0.0.1`, `3306` et `mrbs_19`.
+3. Ouvrir `index.php` avec un compte MRBS de niveau 1 ou 2. La connexion et l’agenda utilisent les tables `mrbs_users`, `mrbs_area`, `mrbs_room` et `mrbs_entry`.
+4. Configurer les associations salle–digicode pour l’affichage dans « Vos réservations ». Les modules historiques restent nécessaires à la régénération des codes et aux fonctions de messagerie.
+
+## Agenda MRBS
+
+`Vos réservations` affiche les créneaux dont le champ `mrbs_entry.create_by` correspond au nom du compte connecté. `Agenda des salles` affiche les créneaux occupés des salles actives. Les deux vues se filtrent par date et par salle et affichent la salle et les horaires.
+
+L’agenda est en lecture seule. Définir `SESAME_FUSEAU_RESERVATIONS` si la base MRBS utilise un autre fuseau que `Europe/Paris`.
+
+## Association des salles et des digicodes
+
+« Vos réservations » lit les codes existants dans `mrbs_digicode`, au format utilisé par ligucode (`id`, `numDigicode`). Les codes s’affichent uniquement pour les réservations du compte connecté, y compris pour un administrateur. L’agenda global affiche les horaires et les salles.
+
+1. Exécuter `sql/association-digicodes.sql` dans la base MRBS utilisée par sesame.
+2. Renseigner une ligne dans `sesame_room_digicode` par salle équipée. Utiliser l’identifiant de la salle dans `mrbs_room.id` et celui du code dans `mrbs_digicode.id`. Par exemple, pour relier la salle 11 au digicode 42 :
+
+   ```sql
+   INSERT INTO sesame_room_digicode (room_id, digicode_id) VALUES (11, 42);
+   ```
+
+Le compte SQL de sesame a besoin d’un accès en lecture aux deux tables. Une réservation reste visible si son code est absent ou si la table d’association n’a pas encore été installée.
 
 ## Suivi des versions
 
